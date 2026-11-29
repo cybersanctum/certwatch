@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.venv/
+# scan output and your own config stay local
+certwatch_out/
+certwatch.yml
+*.log
+.env
+

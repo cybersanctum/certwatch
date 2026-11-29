@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "certwatch"
+version = "0.1.0"
+description = "Watch your domains' certificates in Certificate Transparency logs and live, and spot look-alike phishing domains."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "CyberSanctum" }]
+keywords = ["security", "certificate-transparency", "tls", "pki", "phishing", "typosquatting"]
+dependencies = ["requests>=2.31", "cryptography>=42", "dnspython>=2.4", "PyYAML>=6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/cybersanctum/certwatch"
+
+[project.scripts]
+certwatch = "certwatch.cli:main"
+
+[tool.setuptools]
+packages = ["certwatch"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
